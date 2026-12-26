@@ -10,7 +10,9 @@
   },
   "dependencies": {
     "axios": "^1.23.0",
-    "vue": "^3.5.48"
+    "chart.js": "^4.6.4",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

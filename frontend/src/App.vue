@@ -1,92 +1,71 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { findTransactions } from './api/transactions'
-import type { TransactionResponse } from './api/types'
-import { CATEGORY_LABELS, formatCurrency, formatDate } from './format'
-
-const transactions = ref<TransactionResponse[]>([])
-const loading = ref(true)
-const error = ref('')
-
-async function load() {
-  loading.value = true
-  error.value = ''
-  try {
-    transactions.value = await findTransactions()
-  } catch (cause) {
-    error.value = cause instanceof Error ? cause.message : 'Algo deu errado. Tente de novo.'
-  } finally {
-    loading.value = false
-  }
-}
-
-onMounted(load)
+import { RouterLink, RouterView } from 'vue-router'
 </script>
 
 <template>
-  <main>
-    <h1>Budget AI</h1>
-    <h2>Transações</h2>
-
-    <p v-if="loading">Carregando…</p>
-    <div v-else-if="error" role="alert">
-      <p>{{ error }}</p>
-      <button type="button" @click="load">Tentar de novo</button>
+  <header>
+    <div class="bar">
+      <span class="brand">Budget AI</span>
+      <nav aria-label="Principal">
+        <RouterLink :to="{ name: 'home' }">Início</RouterLink>
+        <RouterLink :to="{ name: 'charts' }">Gráficos inteligentes</RouterLink>
+      </nav>
     </div>
-    <p v-else-if="transactions.length === 0">Nenhuma transação registrada.</p>
-    <table v-else>
-      <thead>
-        <tr>
-          <th scope="col">Data</th>
-          <th scope="col">Descrição</th>
-          <th scope="col">Categoria</th>
-          <th scope="col" class="amount">Valor</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="transaction in transactions" :key="transaction.id">
-          <td>{{ formatDate(transaction.date) }}</td>
-          <td>{{ transaction.description }}</td>
-          <td>{{ CATEGORY_LABELS[transaction.category] }}</td>
-          <td class="amount" :class="transaction.type === 'ENTRADA' ? 'income' : 'expense'">
-            {{ transaction.type === 'ENTRADA' ? '+' : '−' }} {{ formatCurrency(transaction.amount) }}
-          </td>
-        </tr>
-      </tbody>
-    </table>
+  </header>
+  <main>
+    <RouterView />
   </main>
 </template>
 
 <style scoped>
-main {
-  max-width: 48rem;
-  margin: 0 auto;
-  padding: 1.5rem 1rem;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
+header {
   background: #fff;
-}
-
-th,
-td {
-  padding: 0.75rem;
   border-bottom: 1px solid #e4e7eb;
-  text-align: left;
 }
 
-.amount {
-  text-align: right;
-  white-space: nowrap;
+.bar,
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1rem;
 }
 
-.income {
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 2rem;
+}
+
+.brand {
+  padding: 0.75rem 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+nav a {
+  padding: 0.75rem 0;
+  border-bottom: 3px solid transparent;
+  color: #52606d;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #1f2933;
+}
+
+nav a.router-link-exact-active {
+  border-bottom-color: #0b6e4f;
   color: #0b6e4f;
+  font-weight: 600;
 }
 
-.expense {
-  color: #b42318;
+main {
+  padding-block: 1.5rem;
 }
 </style>

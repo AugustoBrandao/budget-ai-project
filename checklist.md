@@ -139,11 +139,11 @@ Pronto quando: a tela lista transações vindas do banco, sem erros no console d
 
 [FRONTEND]
 
-**Etapa 10: Setup**
+**Etapa 10: Setup-ok**
 
 - [x] Criar o projeto com Vite, Vue e TypeScript
-- [ ] Instalar Axios, Vue Router e Chart.js
-- [ ] Criar o menu superior com os itens "Início" e "Gráficos inteligentes"
+- [x] Instalar Axios, Vue Router e Chart.js
+- [x] Criar o menu superior com os itens "Início" e "Gráficos inteligentes"
 
 **Etapa 11: Tela principal**
 
