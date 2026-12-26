@@ -147,12 +147,12 @@ Pronto quando: a tela lista transações vindas do banco, sem erros no console d
 
 **Etapa 11: Tela principal**
 
-- [ ] Mostrar no topo o resumo do mês atual: Data (período) | Total (saldo) | Entrada | Saída
-- [ ] Colocar o botão de microfone no centro, com os estados: parado, gravando, processando e erro
-- [ ] Gravar com `MediaRecorder` e tratar a permissão de microfone negada
-- [ ] Mostrar a transcrição e a resposta, para a pessoa conferir o que foi entendido
-- [ ] Ler a resposta em voz alta com `speechSynthesis`
-- [ ] Atualizar o resumo depois de cada comando
+- [x] Mostrar no topo o resumo do mês atual: Data (período) | Total (saldo) | Entrada | Saída
+- [x] Colocar o botão de microfone no centro, com os estados: parado, gravando, processando e erro
+- [x] Gravar com `MediaRecorder` e tratar a permissão de microfone negada
+- [x] Mostrar a transcrição e a resposta, para a pessoa conferir o que foi entendido
+- [x] Ler a resposta em voz alta com `speechSynthesis`
+- [x] Atualizar o resumo depois de cada comando
 
 Pronto quando: falar "Gastei 45 reais no mercado hoje" aumenta o valor de Saída sem recarregar a página.
 

@@ -38,7 +38,7 @@ public class AssistantService {
 			- Crie cada transação uma única vez e só diga que registrou depois que a ferramenta confirmar.
 			- Ao confirmar um registro, sempre repita a descrição, o valor e a data, para a pessoa conferir.
 			- Se uma ferramenta devolver um erro, explique o motivo e não tente com outros valores.
-			- Escreva valores como R$ 1.234,56.
+			- Escreva valores como R$ 1.234,56 e datas como 5 de março, nunca como 2026-03-05.
 			- Se o pedido não for sobre as finanças da pessoa, diga o que você sabe fazer: registrar gastos e \
 			entradas, listar transações e resumir um período.
 			""";
