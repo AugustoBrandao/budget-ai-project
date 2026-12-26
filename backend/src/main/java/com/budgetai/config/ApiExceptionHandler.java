@@ -6,18 +6,22 @@ import java.time.YearMonth;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
+import com.budgetai.ai.InvalidAudioException;
 import com.budgetai.transaction.InvalidTransactionException;
 import org.springframework.beans.TypeMismatchException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.util.unit.DataSize;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import tools.jackson.databind.exc.MismatchedInputException;
 
@@ -28,8 +32,14 @@ import tools.jackson.databind.exc.MismatchedInputException;
 @RestControllerAdvice
 class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 
-	@ExceptionHandler
-	ProblemDetail handleInvalidTransaction(InvalidTransactionException exception) {
+	private final DataSize maxFileSize;
+
+	ApiExceptionHandler(@Value("${spring.servlet.multipart.max-file-size}") DataSize maxFileSize) {
+		this.maxFileSize = maxFileSize;
+	}
+
+	@ExceptionHandler({ InvalidTransactionException.class, InvalidAudioException.class })
+	ProblemDetail handleInvalidInput(RuntimeException exception) {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
 	}
 
@@ -56,6 +66,13 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 			WebRequest request) {
 		return respond(exception, "Informe o parâmetro '" + exception.getParameterName() + "'.", headers, status,
 				request);
+	}
+
+	@Override
+	protected ResponseEntity<Object> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException exception,
+			HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+		return respond(exception, "O áudio deve ter no máximo " + maxFileSize.toMegabytes() + " MB.", headers,
+				status, request);
 	}
 
 	private ResponseEntity<Object> respond(Exception exception, String detail, HttpHeaders headers,

@@ -87,7 +87,7 @@ Exemplo de retorno do resumo:
 
 Pronto quando: é possível criar, listar e resumir transações via `curl`, sem usar IA.
 
-**Etapa 6: Transcrição do áudio**
+**Etapa 6: Transcrição do áudio-ok**
 
 - [ ] Criar a chave na Groq e conferir os limites do plano gratuito
 - [ ] Configurar o Spring AI com a URL da Groq e o modelo `whisper-large-v3-turbo`
@@ -97,7 +97,7 @@ Pronto quando: é possível criar, listar e resumir transações via `curl`, sem
 
 Pronto quando: o áudio de teste volta como texto correto. Faça esta etapa antes do Tool Calling, porque a transcrição pela Groq é a parte menos documentada no Spring AI.
 
-**Etapa 7: Interpretação e Tool Calling**
+**Etapa 7: Interpretação e Tool Callin-ok**
 
 - [ ] Configurar o `ChatClient` com o modelo `openai/gpt-oss-20b`
 - [ ] Escrever o prompt de sistema: responder em português, usar só os dados das ferramentas e pedir o que faltar em vez de inventar

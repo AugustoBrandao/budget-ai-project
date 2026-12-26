@@ -9,6 +9,11 @@ spring:
       - optional:file:../.env[.properties]
       - optional:file:./.env[.properties]
 
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+
   mvc:
     format:
       date: iso
@@ -32,4 +37,16 @@ spring:
 
   ai:
     openai:
+      # A Groq tem uma API compatível com a da OpenAI
+      base-url: https://api.groq.com/openai/v1
       api-key: ${GROQ_API_KEY}
+      audio:
+        transcription:
+          model: whisper-large-v3-turbo
+          language: pt
+
+server:
+  tomcat:
+    # Lê o restante de um arquivo recusado por tamanho; sem isto a conexão seria
+    # cortada antes de o cliente receber a mensagem de erro
+    max-swallow-size: 20MB
