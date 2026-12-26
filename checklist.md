@@ -43,20 +43,20 @@ Uma única tabela atende a esta versão. Não há relacionamentos, porque a cate
 
 Pronto quando: a aplicação inicia, o Flyway cria a tabela e não há erro de validação do JPA.
 
-**Etapa 4: Domínio e regras**
+**Etapa 4: Domínio e regras-ok**
 
-- [ ] Criar os enums:
+- [x] Criar os enums:
   - `TransactionType`: `ENTRADA`, `SAIDA`
   - `Category`: `MERCADO`, `TRANSPORTE`, `MORADIA`, `SAUDE`, `LAZER`, `SALARIO`, `OUTROS`
-- [ ] Criar a entidade `Transaction`
-- [ ] Criar os DTOs de entrada e saída, sem expor a entidade nos endpoints
-- [ ] Criar o `TransactionRepository`, com as somas por categoria e por mês feitas no banco
-- [ ] Criar o `TransactionService` com as validações: valor maior que zero, descrição obrigatória, data não futura e `SALARIO` apenas em entradas
-- [ ] Testar as validações do serviço com JUnit e Mockito
+- [x] Criar a entidade `Transaction`
+- [x] Criar os DTOs de entrada e saída, sem expor a entidade nos endpoints
+- [x] Criar o `TransactionRepository`, com as somas por categoria e por mês feitas no banco
+- [x] Criar o `TransactionService` com as validações: valor maior que zero, descrição obrigatória, data não futura e `SALARIO` apenas em entradas
+- [x] Testar as validações do serviço com JUnit e Mockito
 
 Pronto quando: os testes do serviço passam.
 
-**Etapa 5: Endpoints REST**
+**Etapa 5: Endpoints REST - ok**
 
 | Método | Rota | Retorno |
 |---|---|---|
