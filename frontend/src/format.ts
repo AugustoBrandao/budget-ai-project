@@ -22,3 +22,32 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   SALARIO: 'Salário',
   OUTROS: 'Outros',
 }
+
+const monthName = new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' })
+
+/** Nomes dos meses, de janeiro a dezembro. */
+export const MONTH_NAMES = Array.from({ length: 12 }, (_, index) => monthName.format(new Date(Date.UTC(2000, index, 1))))
+
+/** "2026-12" vira "dez/2026". */
+export function formatMonth(month: string): string {
+  const [year, number] = month.split('-') as [string, string]
+  return `${MONTH_NAMES[Number(number) - 1]!.slice(0, 3)}/${year}`
+}
+
+const compactCurrency = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+  notation: 'compact',
+  maximumFractionDigits: 1,
+})
+
+/** Para eixos de gráficos: "R$ 10 mil". */
+export function formatCompactCurrency(value: number): string {
+  return compactCurrency.format(value)
+}
+
+const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 })
+
+export function formatPercent(fraction: number): string {
+  return percent.format(fraction)
+}

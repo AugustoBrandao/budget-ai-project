@@ -164,8 +164,8 @@ Pronto quando: falar "Gastei 45 reais no mercado hoje" aumenta o valor de Saída
 | Entradas e saídas por mês | Barras agrupadas | Mês inicial e final | `/transactions/summary/monthly` |
 | Gastos por categoria no período | Barras horizontais | Data inicial e final | `/transactions/summary` |
 
-- [ ] Criar os três gráficos com seus filtros
-- [ ] Mostrar uma mensagem quando não houver dados no período
+- [x] Criar os três gráficos com seus filtros
+- [x] Mostrar uma mensagem quando não houver dados no período
 
 Pronto quando: os valores dos gráficos são iguais aos retornados pelos endpoints.
 

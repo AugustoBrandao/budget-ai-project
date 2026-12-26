@@ -17,3 +17,9 @@ export function monthRange(month: string): { start: string; end: string } {
   const lastDay = new Date(Date.UTC(year, number, 0)).getUTCDate()
   return { start: `${month}-01`, end: `${month}-${String(lastDay).padStart(2, '0')}` }
 }
+
+/** Soma (ou subtrai) meses de um mês AAAA-MM. */
+export function addMonths(month: string, amount: number): string {
+  const [year, number] = month.split('-').map(Number) as [number, number]
+  return new Date(Date.UTC(year, number - 1 + amount, 1)).toISOString().slice(0, 7)
+}
