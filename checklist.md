@@ -65,9 +65,9 @@ Pronto quando: os testes do serviço passam.
 | GET | `/transactions/summary?start=&end=` | 200 com entradas, saídas, saldo e gastos por categoria |
 | GET | `/transactions/summary/monthly?start=2025-01&end=2026-12` | 200 com entradas e saídas de cada mês |
 
-- [ ] Implementar o `TransactionController`, sem regra de negócio
-- [ ] Tratar os erros em um só lugar (`@RestControllerAdvice`), devolvendo 400 com uma mensagem clara
-- [ ] Testar os endpoints com MockMvc, incluindo dados inválidos
+- [x] Implementar o `TransactionController`, sem regra de negócio
+- [x] Tratar os erros em um só lugar (`@RestControllerAdvice`), devolvendo 400 com uma mensagem clara
+- [x] Testar os endpoints com MockMvc, incluindo dados inválidos
 
 Exemplo de retorno do resumo:
 

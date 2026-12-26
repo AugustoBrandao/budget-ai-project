@@ -1,0 +1,92 @@
+package com.budgetai.config;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.util.Arrays;
+import java.util.stream.Collectors;
+
+import com.budgetai.transaction.InvalidTransactionException;
+import org.springframework.beans.TypeMismatchException;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+import tools.jackson.databind.exc.MismatchedInputException;
+
+/**
+ * Devolve os erros no formato ProblemDetail, com a mensagem para a pessoa usuária no
+ * campo "detail".
+ */
+@RestControllerAdvice
+class ApiExceptionHandler extends ResponseEntityExceptionHandler {
+
+	@ExceptionHandler
+	ProblemDetail handleInvalidTransaction(InvalidTransactionException exception) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
+	}
+
+	@Override
+	protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException exception,
+			HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+		String detail = "O corpo da requisição está ausente ou não é um JSON válido.";
+		if (exception.getCause() instanceof MismatchedInputException cause && !cause.getPath().isEmpty()) {
+			detail = invalidValue(cause.getPath().getLast().getPropertyName(), cause.getTargetType());
+		}
+		return respond(exception, detail, headers, status, request);
+	}
+
+	@Override
+	protected ResponseEntity<Object> handleTypeMismatch(TypeMismatchException exception, HttpHeaders headers,
+			HttpStatusCode status, WebRequest request) {
+		return respond(exception, invalidValue(exception.getPropertyName(), exception.getRequiredType()), headers,
+				status, request);
+	}
+
+	@Override
+	protected ResponseEntity<Object> handleMissingServletRequestParameter(
+			MissingServletRequestParameterException exception, HttpHeaders headers, HttpStatusCode status,
+			WebRequest request) {
+		return respond(exception, "Informe o parâmetro '" + exception.getParameterName() + "'.", headers, status,
+				request);
+	}
+
+	private ResponseEntity<Object> respond(Exception exception, String detail, HttpHeaders headers,
+			HttpStatusCode status, WebRequest request) {
+		return handleExceptionInternal(exception, ProblemDetail.forStatusAndDetail(status, detail), headers, status,
+				request);
+	}
+
+	private static String invalidValue(String name, Class<?> type) {
+		return "Valor inválido para '" + name + "'." + hint(type);
+	}
+
+	private static String hint(Class<?> type) {
+		if (type == null) {
+			return "";
+		}
+		if (type.isEnum()) {
+			return Arrays.stream(type.getEnumConstants())
+				.map(Object::toString)
+				.collect(Collectors.joining(", ", " Use um destes: ", "."));
+		}
+		if (type == LocalDate.class) {
+			return " Use uma data existente no formato AAAA-MM-DD.";
+		}
+		if (type == YearMonth.class) {
+			return " Use um mês no formato AAAA-MM.";
+		}
+		if (type == BigDecimal.class) {
+			return " Use um número, como 45.90.";
+		}
+		return "";
+	}
+
+}

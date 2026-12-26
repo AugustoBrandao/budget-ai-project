@@ -9,6 +9,16 @@ spring:
       - optional:file:../.env[.properties]
       - optional:file:./.env[.properties]
 
+  mvc:
+    format:
+      date: iso
+
+  jackson:
+    datatype:
+      enum:
+        # Sem isto, "category": 0 seria aceito como a primeira categoria
+        fail-on-numbers-for-enums: true
+
   datasource:
     url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5433}/${POSTGRES_DB}
     username: ${POSTGRES_USER}
