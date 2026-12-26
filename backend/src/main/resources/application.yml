@@ -40,6 +40,13 @@ spring:
       # A Groq tem uma API compatível com a da OpenAI
       base-url: https://api.groq.com/openai/v1
       api-key: ${GROQ_API_KEY}
+      timeout: 30s
+      max-retries: 2
+      chat:
+        model: openai/gpt-oss-20b
+        temperature: 0
+        # A Groq recusa mensagens que tragam de volta o raciocínio do modelo
+        replay-reasoning-content: false
       audio:
         transcription:
           model: whisper-large-v3-turbo

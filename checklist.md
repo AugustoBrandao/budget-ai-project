@@ -99,12 +99,12 @@ Pronto quando: o áudio de teste volta como texto correto. Faça esta etapa ante
 
 **Etapa 7: Interpretação e Tool Callin-ok**
 
-- [ ] Configurar o `ChatClient` com o modelo `openai/gpt-oss-20b`
-- [ ] Escrever o prompt de sistema: responder em português, usar só os dados das ferramentas e pedir o que faltar em vez de inventar
-- [ ] Enviar a data atual no prompt, no fuso `America/Sao_Paulo`
-- [ ] Criar as ferramentas `createTransaction`, `findTransactions` e `getSummary`, que chamam o `TransactionService`
-- [ ] Criar o `POST /transactions/ai`, que recebe o áudio e devolve `{ "transcription": "...", "answer": "..." }`
-- [ ] Devolver uma mensagem clara quando a Groq falhar ou o limite de uso acabar
+- [x] Configurar o `ChatClient` com o modelo `openai/gpt-oss-20b`
+- [x] Escrever o prompt de sistema: responder em português, usar só os dados das ferramentas e pedir o que faltar em vez de inventar
+- [x] Enviar a data atual no prompt, no fuso `America/Sao_Paulo`
+- [x] Criar as ferramentas `createTransaction`, `findTransactions` e `getSummary`, que chamam o `TransactionService`
+- [x] Criar o `POST /transactions/ai`, que recebe o áudio e devolve `{ "transcription": "...", "answer": "..." }`
+- [x] Devolver uma mensagem clara quando a Groq falhar ou o limite de uso acabar
 
 Testar com estes comandos:
 

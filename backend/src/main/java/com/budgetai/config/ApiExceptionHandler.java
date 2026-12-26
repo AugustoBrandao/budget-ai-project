@@ -8,6 +8,8 @@ import java.util.stream.Collectors;
 
 import com.budgetai.ai.InvalidAudioException;
 import com.budgetai.transaction.InvalidTransactionException;
+import com.openai.errors.OpenAIException;
+import com.openai.errors.RateLimitException;
 import org.springframework.beans.TypeMismatchException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
@@ -22,6 +24,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import tools.jackson.databind.exc.MismatchedInputException;
 
@@ -41,6 +44,27 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler({ InvalidTransactionException.class, InvalidAudioException.class })
 	ProblemDetail handleInvalidInput(RuntimeException exception) {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
+	}
+
+	@ExceptionHandler
+	ProblemDetail handleAiRateLimit(RateLimitException exception) {
+		logger.warn("Limite de uso da IA atingido: " + exception.getMessage());
+		return ProblemDetail.forStatusAndDetail(HttpStatus.TOO_MANY_REQUESTS,
+				"O limite de uso da IA foi atingido. Tente de novo mais tarde.");
+	}
+
+	@ExceptionHandler
+	ProblemDetail handleAiFailure(OpenAIException exception) {
+		logger.error("Falha ao chamar a IA", exception);
+		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_GATEWAY,
+				"O serviço de IA não respondeu como esperado. Tente de novo em instantes.");
+	}
+
+	@Override
+	protected ResponseEntity<Object> handleMissingServletRequestPart(MissingServletRequestPartException exception,
+			HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+		return respond(exception, "Envie o arquivo no campo '" + exception.getRequestPartName() + "'.", headers,
+				status, request);
 	}
 
 	@Override
