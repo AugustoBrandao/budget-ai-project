@@ -16,3 +16,6 @@ dist/
 *.iml
 .vscode/
 *.log
+
+# Áudio gerado pelo exemplo do README
+/teste.wav

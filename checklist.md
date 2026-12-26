@@ -117,10 +117,10 @@ Testar com estes comandos:
 
 Pronto quando: os quatro comandos funcionam e o banco contém exatamente o que foi pedido.
 
-**Etapa 8: README e primeira entrega**
+**Etapa 8: README e primeira entrega-ok**
 
-- [ ] Escrever o README com os seis itens pedidos no desafio
-- [ ] Incluir exemplos de requisições e um áudio de teste
+- [x] Escrever o README com os seis itens pedidos no desafio
+- [x] Incluir exemplos de requisições e um áudio de teste
 
 Pronto quando: outra pessoa consegue executar a API seguindo apenas o README. A partir daqui o projeto já pode ser entregue.
 
