@@ -126,14 +126,14 @@ Pronto quando: outra pessoa consegue executar a API seguindo apenas o README. A 
 
 [COMUNICAÇÃO ENTRE FRONTEND E BACKEND]
 
-**Etapa 9: Integração**
+**Etapa 9: Integração-ok**
 
-- [ ] O frontend chama sempre `/api/...`; o Vite (desenvolvimento) e o Nginx (Docker) removem o `/api` e encaminham ao backend, o que dispensa configurar CORS
-- [ ] Criar uma única instância do Axios, com URL base, tempo limite e tratamento de erros
-- [ ] Criar os tipos TypeScript iguais aos DTOs do backend
-- [ ] Enviar o áudio como `multipart/form-data`, no campo `audio`
-- [ ] Padronizar os formatos: datas em `AAAA-MM-DD` e valores como número; a formatação em reais fica só na tela
-- [ ] Alinhar o tamanho máximo do áudio no Spring e no Nginx
+- [x] O frontend chama sempre `/api/...`; o Vite (desenvolvimento) e o Nginx (Docker) removem o `/api` e encaminham ao backend, o que dispensa configurar CORS
+- [x] Criar uma única instância do Axios, com URL base, tempo limite e tratamento de erros
+- [x] Criar os tipos TypeScript iguais aos DTOs do backend
+- [x] Enviar o áudio como `multipart/form-data`, no campo `audio`
+- [x] Padronizar os formatos: datas em `AAAA-MM-DD` e valores como número; a formatação em reais fica só na tela
+- [x] Alinhar o tamanho máximo do áudio no Spring e no Nginx
 
 Pronto quando: a tela lista transações vindas do banco, sem erros no console do navegador.
 
@@ -141,7 +141,7 @@ Pronto quando: a tela lista transações vindas do banco, sem erros no console d
 
 **Etapa 10: Setup**
 
-- [ ] Criar o projeto com Vite, Vue e TypeScript
+- [x] Criar o projeto com Vite, Vue e TypeScript
 - [ ] Instalar Axios, Vue Router e Chart.js
 - [ ] Criar o menu superior com os itens "Início" e "Gráficos inteligentes"
 
