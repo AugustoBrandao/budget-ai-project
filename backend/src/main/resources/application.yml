@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: budget-ai
+
+  # Lê o .env da raiz do repositório, se existir. Variáveis de ambiente reais
+  # têm prioridade sobre ele.
+  config:
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:./.env[.properties]
+
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5433}/${POSTGRES_DB}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Só o Flyway altera as tabelas; o Hibernate apenas confere
+      ddl-auto: validate
+
+  ai:
+    openai:
+      api-key: ${GROQ_API_KEY}

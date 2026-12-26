@@ -36,10 +36,10 @@ Uma única tabela atende a esta versão. Não há relacionamentos, porque a cate
 
 **Etapa 3: Setup do Java e conexão com o banco - ok**
 
-- [ ] Gerar o projeto no Spring Initializr com Java 21 e Maven
-- [ ] Adicionar as dependências: Web, Validation, Data JPA, PostgreSQL, Flyway e Spring AI OpenAI
-- [ ] Configurar o `application.yml` lendo senhas e chaves de variáveis de ambiente
-- [ ] Usar `ddl-auto: validate`, para que só o Flyway altere as tabelas
+- [x] Gerar o projeto no Spring Initializr com Java 21 e Maven
+- [x] Adicionar as dependências: Web, Validation, Data JPA, PostgreSQL, Flyway e Spring AI OpenAI
+- [x] Configurar o `application.yml` lendo senhas e chaves de variáveis de ambiente
+- [x] Usar `ddl-auto: validate`, para que só o Flyway altere as tabelas
 
 Pronto quando: a aplicação inicia, o Flyway cria a tabela e não há erro de validação do JPA.
 
