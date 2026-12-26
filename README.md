@@ -1,4 +1,9 @@
 # Budget AI
+Criado por Augusto Brandão Barbosa - Senior Full Stack Software Engineer at ySec 
+
+LinkedIn: https://www.linkedin.com/in/augusto-brand%C3%A3o-901866186/
+
+Email: augustobrandao.99@outlook.com
 
 Controle de gastos por voz. Você toca no microfone, diz "Gastei 45 reais no mercado hoje", e o aplicativo entende o pedido, salva a transação e responde em voz alta.
 
