@@ -1,0 +1,18 @@
+# Variáveis de ambiente (contêm senhas e chaves)
+.env
+.env.*
+!.env.example
+
+# Backend
+target/
+
+# Frontend
+node_modules/
+dist/
+
+# Sistema e editores
+.DS_Store
+.idea/
+*.iml
+.vscode/
+*.log
