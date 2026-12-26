@@ -89,11 +89,11 @@ Pronto quando: é possível criar, listar e resumir transações via `curl`, sem
 
 **Etapa 6: Transcrição do áudio-ok**
 
-- [ ] Criar a chave na Groq e conferir os limites do plano gratuito
-- [ ] Configurar o Spring AI com a URL da Groq e o modelo `whisper-large-v3-turbo`
-- [ ] Gerar um áudio de teste no Mac: `say -v Luciana -o teste.wav --data-format=LEI16@16000 "Gastei 45 reais no mercado hoje"`
-- [ ] Criar o `TranscriptionService` com o idioma definido como português
-- [ ] Recusar arquivo vazio, grande demais ou que não seja áudio
+- [x] Criar a chave na Groq e conferir os limites do plano gratuito
+- [x] Configurar o Spring AI com a URL da Groq e o modelo `whisper-large-v3-turbo`
+- [x] Gerar um áudio de teste no Mac: `say -v Luciana -o teste.wav --data-format=LEI16@16000 "Gastei 45 reais no mercado hoje"`
+- [x] Criar o `TranscriptionService` com o idioma definido como português
+- [x] Recusar arquivo vazio, grande demais ou que não seja áudio
 
 Pronto quando: o áudio de teste volta como texto correto. Faça esta etapa antes do Tool Calling, porque a transcrição pela Groq é a parte menos documentada no Spring AI.
 
@@ -171,9 +171,9 @@ Pronto quando: os valores dos gráficos são iguais aos retornados pelos endpoin
 
 **Etapa 13: Tudo no Docker**
 
-- [ ] Criar o `Dockerfile` do backend, com build em Maven e execução só com o Java
-- [ ] Criar o `Dockerfile` do frontend, com build em Node e arquivos servidos pelo Nginx
-- [ ] Adicionar os dois serviços ao `docker-compose.yml`, com o backend esperando o banco ficar `healthy`
-- [ ] Atualizar o README com o novo modo de execução e prints das telas
+- [x] Criar o `Dockerfile` do backend, com build em Maven e execução só com o Java
+- [x] Criar o `Dockerfile` do frontend, com build em Node e arquivos servidos pelo Nginx
+- [x] Adicionar os dois serviços ao `docker-compose.yml`, com o backend esperando o banco ficar `healthy`
+- [x] Atualizar o README com o novo modo de execução e prints das telas
 
 Pronto quando: `docker compose up --build` sobe tudo e o fluxo de voz funciona em `http://localhost`. Fora do `localhost`, o navegador só libera o microfone com HTTPS.

@@ -1,31 +1,36 @@
 # Budget AI
 
-API de controle de gastos por voz. Você envia um áudio dizendo "Gastei 45 reais no mercado hoje", e a API entende o pedido, salva a transação no banco e responde em texto.
+Controle de gastos por voz. Você toca no microfone, diz "Gastei 45 reais no mercado hoje", e o aplicativo entende o pedido, salva a transação e responde em voz alta.
 
-Feita com Spring Boot e Spring AI, como projeto de um desafio de programação.
+Feito com Spring Boot, Spring AI e Vue, como projeto de um desafio de programação.
+
+![Tela inicial, com o resumo do mês, o microfone e as transações recentes](docs/inicio.png)
 
 ## O que o projeto faz
 
 - Registra gastos e entradas de dinheiro, por voz ou por JSON.
-- Lista transações por período, tipo e categoria.
-- Resume um período: entradas, saídas, saldo e gastos por categoria.
-- Resume as entradas e saídas de cada mês.
+- Responde perguntas sobre os gastos, como "Quanto gastei este mês?".
+- Mostra o resumo do mês e as transações recentes.
+- Mostra gráficos de gastos por categoria e de entradas e saídas por mês.
 
-O que acontece quando um áudio chega:
+O que acontece com um comando de voz:
 
-1. O Whisper, na Groq, transcreve o áudio.
-2. O modelo de linguagem lê o texto e escolhe uma ferramenta (Tool Calling).
-3. A ferramenta chama o serviço Java, que valida os dados e acessa o PostgreSQL.
-4. O modelo redige a resposta com o resultado da ferramenta.
+1. O navegador grava o áudio e o envia para a API.
+2. O Whisper, na Groq, transcreve o áudio.
+3. O modelo de linguagem lê o texto e escolhe uma ferramenta (Tool Calling).
+4. A ferramenta chama o serviço Java, que valida os dados e acessa o PostgreSQL.
+5. O modelo redige a resposta com o resultado da ferramenta.
+6. O navegador mostra a resposta, lê o texto em voz alta e atualiza a tela.
 
 A IA só interpreta o pedido e redige a resposta. As validações e os cálculos ficam no código Java.
+
+![Tela de gráficos, com gastos por categoria e entradas e saídas por mês](docs/graficos.png)
 
 ## Como executar
 
 Você precisa de:
 
 - Docker, com o Docker Compose
-- Java 21 ou mais recente (o Maven é baixado automaticamente)
 - Uma chave gratuita da Groq, criada em [console.groq.com/keys](https://console.groq.com/keys)
 
 **1. Baixe o projeto e crie o arquivo de configuração**
@@ -43,55 +48,47 @@ POSTGRES_DB=budget_ai
 POSTGRES_USER=budget
 POSTGRES_PASSWORD=escolha-uma-senha
 POSTGRES_PORT=5433
+FRONTEND_PORT=80
 GROQ_API_KEY=sua-chave
 ```
 
 O `.env` não vai para o Git. Sem a chave da Groq, só os comandos de voz deixam de funcionar.
 
-**3. Inicie o banco e a API**
+**3. Inicie tudo**
 
 ```bash
-docker compose up -d --wait
+docker compose up --build -d --wait
+```
+
+Na primeira vez, leva alguns minutos. Depois, abra **http://localhost**. Se a porta 80 estiver em uso, mude `FRONTEND_PORT` no `.env` e inclua a porta no endereço, como `http://localhost:8081`.
+
+Para parar, use `docker compose down`. Os dados são mantidos.
+
+O microfone funciona em `http://localhost`. Em qualquer outro endereço, o navegador exige HTTPS.
+
+### Para desenvolver
+
+Além do Docker, você precisa de Java 21 ou mais recente e de Node 22.12 ou mais recente. Só o banco roda no Docker; use um terminal para cada bloco:
+
+```bash
+docker compose up -d --wait postgres
 cd backend
 ./mvnw spring-boot:run
 ```
 
-No Windows, use `mvnw.cmd spring-boot:run`. A API fica em `http://localhost:8080`, e as tabelas são criadas no primeiro início.
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-Para parar, use `Ctrl+C` na API e `docker compose down` no banco. Os dados são mantidos.
+No Windows, use `mvnw.cmd spring-boot:run`. O aplicativo fica em `http://localhost:5173`, e a API, em `http://localhost:8080`.
 
 ## Como testar o fluxo principal
 
-Com a API rodando, abra outro terminal na raiz do projeto.
-
-**1. Envie o áudio de teste**, que diz "Gastei 45 reais no mercado hoje":
-
-```bash
-curl -F "audio=@backend/src/test/resources/audio/gastei-45-reais-no-mercado.wav" \
-  http://localhost:8080/transactions/ai
-```
-
-```json
-{
-  "transcription": "Gastei R$ 45 no mercado hoje.",
-  "answer": "Registro confirmado: Compras no mercado, R$ 45, 26/12/2026."
-}
-```
-
-O texto de `answer` pode variar um pouco, porque é escrito pela IA.
-
-**2. Confira se a transação foi salva:**
-
-```bash
-curl "http://localhost:8080/transactions?category=MERCADO"
-```
-
-**3. Experimente com a sua voz.** Grave um áudio de até 10 MB em WAV, MP3, M4A, OGG, WEBM ou FLAC. No macOS, também dá para gerar um:
-
-```bash
-say -v Luciana -o teste.wav --data-format=LEI16@16000 "Quanto gastei este mês?"
-curl -F "audio=@teste.wav" http://localhost:8080/transactions/ai
-```
+1. Abra `http://localhost`, toque no microfone e permita o acesso.
+2. Diga "Gastei 45 reais no mercado hoje" e toque de novo para enviar.
+3. Confira a transcrição, ouça a resposta e veja o valor de Saída aumentar.
 
 | Comando | O que acontece |
 |---|---|
@@ -101,6 +98,22 @@ curl -F "audio=@teste.wav" http://localhost:8080/transactions/ai
 | "Gastei no mercado" | Pergunta o valor e não salva nada |
 
 A IA não se lembra do comando anterior. Se ela perguntar o valor, repita a frase completa.
+
+**Sem microfone**, envie o áudio de teste do repositório, que diz "Gastei 45 reais no mercado hoje":
+
+```bash
+curl -F "audio=@backend/src/test/resources/audio/gastei-45-reais-no-mercado.wav" \
+  http://localhost/api/transactions/ai
+```
+
+```json
+{
+  "transcription": "Gastei R$ 45 no mercado hoje.",
+  "answer": "Registrado: Compras no mercado, R$ 45,00, 26 de dezembro."
+}
+```
+
+O texto de `answer` pode variar um pouco, porque é escrito pela IA. São aceitos áudios de até 10 MB em WAV, MP3, M4A, OGG, WEBM ou FLAC.
 
 ### Testes automatizados
 
@@ -118,6 +131,8 @@ RUN_GROQ_TESTS=true ./mvnw test -Dtest=GroqTranscriptionTests
 
 ## Endpoints
 
+Com tudo no Docker, os endereços começam com `http://localhost/api`. No modo de desenvolvimento, use `http://localhost:8080`, sem o `/api`.
+
 | Método | Rota | Função |
 |---|---|---|
 | POST | `/transactions/ai` | Executa um comando de voz enviado no campo `audio` |
@@ -132,7 +147,7 @@ RUN_GROQ_TESTS=true ./mvnw test -Dtest=GroqTranscriptionTests
 Criar uma transação:
 
 ```bash
-curl http://localhost:8080/transactions \
+curl http://localhost/api/transactions \
   -H "Content-Type: application/json" \
   -d '{"description":"Passagem de ônibus","amount":12.50,"type":"SAIDA","category":"TRANSPORTE","date":"2026-12-25"}'
 ```
@@ -140,7 +155,7 @@ curl http://localhost:8080/transactions \
 Resumir um período:
 
 ```bash
-curl "http://localhost:8080/transactions/summary?start=2026-12-01&end=2026-12-31"
+curl "http://localhost/api/transactions/summary?start=2026-12-01&end=2026-12-31"
 ```
 
 ```json
@@ -171,8 +186,9 @@ Em relação ao projeto base do desafio:
 - **Validação antes de salvar:** valor maior que zero e com até duas casas decimais, descrição obrigatória, data não futura e `SALARIO` apenas em entradas. As regras valem igualmente para os endpoints e para a IA.
 - **Entradas de dinheiro**, além de gastos.
 - **Proteção contra registro duplicado:** se a IA falhar depois de salvar, a API confirma o registro em vez de devolver um erro que faria a pessoa repetir o comando.
+- **Interface web:** gravação pelo navegador, resumo do mês e gráficos com filtros.
 
-A resposta é devolvida em texto, e não em áudio. A ideia é que um futuro frontend a leia em voz alta com o recurso do próprio navegador, sem custo.
+A API devolve a resposta em texto, e o próprio navegador a lê em voz alta (`speechSynthesis`), sem custo. Por isso, a geração de voz não passa pelo Spring AI.
 
 ## Tecnologias
 
@@ -180,7 +196,9 @@ A resposta é devolvida em texto, e não em áudio. A ideia é que um futuro fro
 - Spring AI 2.1, com o cliente OpenAI apontando para a Groq
   - Transcrição: `whisper-large-v3-turbo`
   - Interpretação e Tool Calling: `openai/gpt-oss-20b`
-- PostgreSQL 17 com Docker Compose
+- PostgreSQL 17
+- Vue 3, TypeScript, Vite, Axios e Chart.js
+- Docker Compose e Nginx
 - Spring Data JPA e Flyway
 - JUnit, Mockito e MockMvc
 
